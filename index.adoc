@@ -604,7 +604,7 @@ include::uml/class-diagram.puml[Terminal Storage Card API class diagram]
 |===
 | Name | Type | Default | Since | Description
 
-| `readCommandMaxDurations`
+| `readCommandMaxDurationsUs`
 | `Map<StorageCardProductType, Long>`
 | `emptyMap()`
 | 2.0
