@@ -786,9 +786,14 @@ table.tableblock th p {
 <li><a href="#type_StorageCardApiProperties">5.1.1. Storage Card API Properties</a></li>
 </ul>
 </li>
-<li><a href="#_api_interfaces">5.2. API Interfaces</a>
+<li><a href="#_data">5.2. Data</a>
 <ul class="sectlevel3">
-<li><a href="#type_StorageCard">5.2.1. Storage Card</a>
+<li><a href="#type_StorageCardSecuritySettings">5.2.1. Storage Card Security Settings</a></li>
+</ul>
+</li>
+<li><a href="#_api_interfaces">5.3. API Interfaces</a>
+<ul class="sectlevel3">
+<li><a href="#type_StorageCard">5.3.1. Storage Card</a>
 <ul class="sectlevel4">
 <li><a href="#op_StorageCard_getBlock">Get Block</a></li>
 <li><a href="#op_StorageCard_getBlocks">Get Blocks</a></li>
@@ -797,14 +802,13 @@ table.tableblock th p {
 <li><a href="#op_StorageCard_getUid">Get UID</a></li>
 </ul>
 </li>
-<li><a href="#type_StorageCardApiFactory">5.2.2. Storage Card API Factory</a>
+<li><a href="#type_StorageCardApiFactory">5.3.2. Storage Card API Factory</a>
 <ul class="sectlevel4">
 <li><a href="#op_StorageCardApiFactory_createStorageCardSelectionExtension">Create Storage Card Selection Extension</a></li>
 <li><a href="#op_StorageCardApiFactory_createStorageCardTransactionManager">Create Storage Card Transaction Manager</a></li>
 </ul>
 </li>
-<li><a href="#type_StorageCardSecuritySettings">5.2.3. Storage Card Security Settings</a></li>
-<li><a href="#type_StorageCardSelectionExtension">5.2.4. Storage Card Selection Extension</a>
+<li><a href="#type_StorageCardSelectionExtension">5.3.3. Storage Card Selection Extension</a>
 <ul class="sectlevel4">
 <li><a href="#op_StorageCardSelectionExtension_prepareMifareClassicAuthenticateWithKey">Prepare MIFARE Classic Authenticate With Key</a></li>
 <li><a href="#op_StorageCardSelectionExtension_prepareMifareClassicAuthenticateWithKeyNumber">Prepare MIFARE Classic Authenticate With Key Number</a></li>
@@ -813,7 +817,7 @@ table.tableblock th p {
 <li><a href="#op_StorageCardSelectionExtension_prepareSt25ReadSystemBlock">Prepare ST25 Read System Block</a></li>
 </ul>
 </li>
-<li><a href="#type_StorageCardTransactionManager">5.2.5. Storage Card Transaction Manager</a>
+<li><a href="#type_StorageCardTransactionManager">5.3.4. Storage Card Transaction Manager</a>
 <ul class="sectlevel4">
 <li><a href="#op_StorageCardTransactionManager_prepareMifareClassicAuthenticateWithKey">Prepare MIFARE Classic Authenticate With Key</a></li>
 <li><a href="#op_StorageCardTransactionManager_prepareMifareClassicAuthenticateWithKeyNumber">Prepare MIFARE Classic Authenticate With Key Number</a></li>
@@ -826,18 +830,18 @@ table.tableblock th p {
 </li>
 </ul>
 </li>
-<li><a href="#_enumerations">5.3. Enumerations</a>
+<li><a href="#_enumerations">5.4. Enumerations</a>
 <ul class="sectlevel3">
-<li><a href="#type_MifareClassicKeyType">5.3.1. MIFARE Classic Key Type</a></li>
-<li><a href="#type_StorageCardProductType">5.3.2. Storage Card Product Type</a></li>
+<li><a href="#type_MifareClassicKeyType">5.4.1. MIFARE Classic Key Type</a></li>
+<li><a href="#type_StorageCardProductType">5.4.2. Storage Card Product Type</a></li>
 </ul>
 </li>
-<li><a href="#sec_errors">5.4. Errors</a>
+<li><a href="#sec_errors">5.5. Errors</a>
 <ul class="sectlevel3">
-<li><a href="#type_StorageCardAuthenticationFailed">5.4.1. Storage Card Authentication Failed</a></li>
-<li><a href="#type_StorageCardCardCommunication">5.4.2. Storage Card Card Communication</a></li>
-<li><a href="#type_StorageCardInvalidCardResponse">5.4.3. Storage Card Invalid Card Response</a></li>
-<li><a href="#type_StorageCardReaderCommunication">5.4.4. Storage Card Reader Communication</a></li>
+<li><a href="#type_StorageCardAuthenticationFailed">5.5.1. Storage Card Authentication Failed</a></li>
+<li><a href="#type_StorageCardCardCommunication">5.5.2. Storage Card Card Communication</a></li>
+<li><a href="#type_StorageCardInvalidCardResponse">5.5.3. Storage Card Invalid Card Response</a></li>
+<li><a href="#type_StorageCardReaderCommunication">5.5.4. Storage Card Reader Communication</a></li>
 </ul>
 </li>
 </ul>
@@ -1108,7 +1112,7 @@ identified by the values of <a href="#type_StorageCardProductType"><code>Storage
 prescribed in this document,</p>
 </li>
 <li>
-<p>it raises errors exclusively of the types defined in <a href="#sec_errors">Section 5.4</a> for the situations described,</p>
+<p>it raises errors exclusively of the types defined in <a href="#sec_errors">Section 5.5</a> for the situations described,</p>
 </li>
 <li>
 <p>it preserves the structural relationships described in <a href="#sec_architecture">Chapter 4</a>.</p>
@@ -1660,9 +1664,79 @@ is backward-compatible per that API&#8217;s evolution policy.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_api_interfaces"><a class="anchor" href="#_api_interfaces"></a><a class="link" href="#_api_interfaces">5.2. API Interfaces</a></h3>
+<h3 id="_data"><a class="anchor" href="#_data"></a><a class="link" href="#_data">5.2. Data</a></h3>
 <div class="sect3">
-<h4 id="type_StorageCard"><a class="anchor" href="#type_StorageCard"></a><a class="link" href="#type_StorageCard">5.2.1. Storage Card</a></h4>
+<h4 id="type_StorageCardSecuritySettings"><a class="anchor" href="#type_StorageCardSecuritySettings"></a><a class="link" href="#type_StorageCardSecuritySettings">5.2.1. Storage Card Security Settings</a></h4>
+<table class="tableblock frame-all grid-rows stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Name</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>StorageCardSecuritySettings</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Kind</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Data</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Namespace</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>storagecard.transaction</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Since</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">2.0</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Purpose</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Carries the security settings of a storage card transaction, built directly by the application. A single instance MAY be shared by every transaction of a terminal, whatever the product type of the card presented.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle">Name</th>
+<th class="tableblock halign-center valign-middle">Type</th>
+<th class="tableblock halign-center valign-middle">Default</th>
+<th class="tableblock halign-center valign-middle">Since</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><code>readCommandMaxDurationsUs</code></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><code>Map&lt;StorageCardProductType, Long&gt;</code></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><code>emptyMap()</code></p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">2.0</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Maximum duration, in microseconds, of the exchange of a read command, for each product type. The bound
+  applies to <strong>each</strong> read command prepared on the <a href="#type_StorageCardTransactionManager"><code>StorageCardTransactionManager</code></a>,
+  taken individually. The bound declared for the product type of the card bound to the transaction manager
+  applies; a product type absent from the map is not bounded. Every declared duration is strictly positive.</p>
+<p class="tableblock">  The effective resolution of the measurement depends on the implementation, which limits the detection to the
+  terminals whose measurement chain is fine enough.</p>
+<p class="tableblock">  This bound is a countermeasure against <strong>card emulation</strong>: a generic RFID emulation device does not answer a
+  read command in the same time as the chip of a genuine storage card, so an abnormally long exchange reveals
+  that the answer does not come from the expected product. The bound does not apply to the card selection, nor
+  to the write and authentication commands.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_api_interfaces"><a class="anchor" href="#_api_interfaces"></a><a class="link" href="#_api_interfaces">5.3. API Interfaces</a></h3>
+<div class="sect3">
+<h4 id="type_StorageCard"><a class="anchor" href="#type_StorageCard"></a><a class="link" href="#type_StorageCard">5.3.1. Storage Card</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -1891,7 +1965,7 @@ is backward-compatible per that API&#8217;s evolution policy.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardApiFactory"><a class="anchor" href="#type_StorageCardApiFactory"></a><a class="link" href="#type_StorageCardApiFactory">5.2.2. Storage Card API Factory</a></h4>
+<h4 id="type_StorageCardApiFactory"><a class="anchor" href="#type_StorageCardApiFactory"></a><a class="link" href="#type_StorageCardApiFactory">5.3.2. Storage Card API Factory</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -2008,74 +2082,7 @@ is backward-compatible per that API&#8217;s evolution policy.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardSecuritySettings"><a class="anchor" href="#type_StorageCardSecuritySettings"></a><a class="link" href="#type_StorageCardSecuritySettings">5.2.3. Storage Card Security Settings</a></h4>
-<table class="tableblock frame-all grid-rows stretch">
-<colgroup>
-<col style="width: 16.6666%;">
-<col style="width: 83.3334%;">
-</colgroup>
-<tbody>
-<tr>
-<th class="tableblock halign-center valign-middle"><p class="tableblock">Name</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>StorageCardSecuritySettings</code></p></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-middle"><p class="tableblock">Kind</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">Data</p></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-middle"><p class="tableblock">Namespace</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>storagecard.transaction</code></p></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-middle"><p class="tableblock">Since</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">2.0</p></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-middle"><p class="tableblock">Purpose</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">Carries the security settings of a storage card transaction, built directly by the application. A single instance MAY be shared by every transaction of a terminal, whatever the product type of the card presented.</p></td>
-</tr>
-</tbody>
-</table>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 11.1111%;">
-<col style="width: 11.1111%;">
-<col style="width: 11.1111%;">
-<col style="width: 11.1111%;">
-<col style="width: 55.5556%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-center valign-middle">Name</th>
-<th class="tableblock halign-center valign-middle">Type</th>
-<th class="tableblock halign-center valign-middle">Default</th>
-<th class="tableblock halign-center valign-middle">Since</th>
-<th class="tableblock halign-left valign-middle">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-center valign-middle"><p class="tableblock"><code>readCommandMaxDurationsUs</code></p></td>
-<td class="tableblock halign-center valign-middle"><p class="tableblock"><code>Map&lt;StorageCardProductType, Long&gt;</code></p></td>
-<td class="tableblock halign-center valign-middle"><p class="tableblock"><code>emptyMap()</code></p></td>
-<td class="tableblock halign-center valign-middle"><p class="tableblock">2.0</p></td>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">Maximum duration, in microseconds, of the exchange of a read command, for each product type. The bound
-  applies to <strong>each</strong> read command prepared on the <a href="#type_StorageCardTransactionManager"><code>StorageCardTransactionManager</code></a>,
-  taken individually. The bound declared for the product type of the card bound to the transaction manager
-  applies; a product type absent from the map is not bounded. Every declared duration is strictly positive.</p>
-<p class="tableblock">  The effective resolution of the measurement depends on the implementation, which limits the detection to the
-  terminals whose measurement chain is fine enough.</p>
-<p class="tableblock">  This bound is a countermeasure against <strong>card emulation</strong>: a generic RFID emulation device does not answer a
-  read command in the same time as the chip of a genuine storage card, so an abnormally long exchange reveals
-  that the answer does not come from the expected product. The bound does not apply to the card selection, nor
-  to the write and authentication commands.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="type_StorageCardSelectionExtension"><a class="anchor" href="#type_StorageCardSelectionExtension"></a><a class="link" href="#type_StorageCardSelectionExtension">5.2.4. Storage Card Selection Extension</a></h4>
+<h4 id="type_StorageCardSelectionExtension"><a class="anchor" href="#type_StorageCardSelectionExtension"></a><a class="link" href="#type_StorageCardSelectionExtension">5.3.3. Storage Card Selection Extension</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -2366,7 +2373,7 @@ is backward-compatible per that API&#8217;s evolution policy.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardTransactionManager"><a class="anchor" href="#type_StorageCardTransactionManager"></a><a class="link" href="#type_StorageCardTransactionManager">5.2.5. Storage Card Transaction Manager</a></h4>
+<h4 id="type_StorageCardTransactionManager"><a class="anchor" href="#type_StorageCardTransactionManager"></a><a class="link" href="#type_StorageCardTransactionManager">5.3.4. Storage Card Transaction Manager</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -2797,9 +2804,9 @@ automatic verification read, and the memory image is updated only if this verifi
 </div>
 </div>
 <div class="sect2">
-<h3 id="_enumerations"><a class="anchor" href="#_enumerations"></a><a class="link" href="#_enumerations">5.3. Enumerations</a></h3>
+<h3 id="_enumerations"><a class="anchor" href="#_enumerations"></a><a class="link" href="#_enumerations">5.4. Enumerations</a></h3>
 <div class="sect3">
-<h4 id="type_MifareClassicKeyType"><a class="anchor" href="#type_MifareClassicKeyType"></a><a class="link" href="#type_MifareClassicKeyType">5.3.1. MIFARE Classic Key Type</a></h4>
+<h4 id="type_MifareClassicKeyType"><a class="anchor" href="#type_MifareClassicKeyType"></a><a class="link" href="#type_MifareClassicKeyType">5.4.1. MIFARE Classic Key Type</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -2862,7 +2869,7 @@ keys, allowing fine-grained access control.</p>
 </table>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardProductType"><a class="anchor" href="#type_StorageCardProductType"></a><a class="link" href="#type_StorageCardProductType">5.3.2. Storage Card Product Type</a></h4>
+<h4 id="type_StorageCardProductType"><a class="anchor" href="#type_StorageCardProductType"></a><a class="link" href="#type_StorageCardProductType">5.4.2. Storage Card Product Type</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -3014,7 +3021,7 @@ keys, allowing fine-grained access control.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="sec_errors"><a class="anchor" href="#sec_errors"></a><a class="link" href="#sec_errors">5.4. Errors</a></h3>
+<h3 id="sec_errors"><a class="anchor" href="#sec_errors"></a><a class="link" href="#sec_errors">5.5. Errors</a></h3>
 <div class="paragraph">
 <p>Every error defined below carries two properties: <code>message</code> (<code>String</code>), which describes the condition, and
 <code>cause</code> (<code>Any?</code>), the underlying error that triggered it, <code>null</code> when there is none. They are not
@@ -3033,7 +3040,7 @@ exchange exceeds the bound declared for the product type of the card in
 <a href="#type_StorageCardSecuritySettings"><code>StorageCardSecuritySettings</code></a>.</p>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardAuthenticationFailed"><a class="anchor" href="#type_StorageCardAuthenticationFailed"></a><a class="link" href="#type_StorageCardAuthenticationFailed">5.4.1. Storage Card Authentication Failed</a></h4>
+<h4 id="type_StorageCardAuthenticationFailed"><a class="anchor" href="#type_StorageCardAuthenticationFailed"></a><a class="link" href="#type_StorageCardAuthenticationFailed">5.5.1. Storage Card Authentication Failed</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -3064,7 +3071,7 @@ exchange exceeds the bound declared for the product type of the card in
 </table>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardCardCommunication"><a class="anchor" href="#type_StorageCardCardCommunication"></a><a class="link" href="#type_StorageCardCardCommunication">5.4.2. Storage Card Card Communication</a></h4>
+<h4 id="type_StorageCardCardCommunication"><a class="anchor" href="#type_StorageCardCardCommunication"></a><a class="link" href="#type_StorageCardCardCommunication">5.5.2. Storage Card Card Communication</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -3099,7 +3106,7 @@ exchange exceeds the bound declared for the product type of the card in
 </table>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardInvalidCardResponse"><a class="anchor" href="#type_StorageCardInvalidCardResponse"></a><a class="link" href="#type_StorageCardInvalidCardResponse">5.4.3. Storage Card Invalid Card Response</a></h4>
+<h4 id="type_StorageCardInvalidCardResponse"><a class="anchor" href="#type_StorageCardInvalidCardResponse"></a><a class="link" href="#type_StorageCardInvalidCardResponse">5.5.3. Storage Card Invalid Card Response</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -3134,7 +3141,7 @@ exchange exceeds the bound declared for the product type of the card in
 </table>
 </div>
 <div class="sect3">
-<h4 id="type_StorageCardReaderCommunication"><a class="anchor" href="#type_StorageCardReaderCommunication"></a><a class="link" href="#type_StorageCardReaderCommunication">5.4.4. Storage Card Reader Communication</a></h4>
+<h4 id="type_StorageCardReaderCommunication"><a class="anchor" href="#type_StorageCardReaderCommunication"></a><a class="link" href="#type_StorageCardReaderCommunication">5.5.4. Storage Card Reader Communication</a></h4>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
 <col style="width: 16.6666%;">
