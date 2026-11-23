@@ -438,6 +438,42 @@ include::uml/class-diagram.puml[Terminal Storage Card API class diagram]
   The value is a dotted decimal of the form `MAJOR.MINOR`; it is `"{api-version}"` for this revision of the specification.
 |===
 
+=== Data
+
+[[type_StorageCardSecuritySettings]]
+==== Storage Card Security Settings
+
+[cols="^.^1h,.^5", grid=rows, frame=all]
+|===
+| Name       | `StorageCardSecuritySettings`
+| Kind       | Data
+| Namespace  | `storagecard.transaction`
+| Since      | 2.0
+| Purpose    | Carries the security settings of a storage card transaction, built directly by the application. A single instance MAY be shared by every transaction of a terminal, whatever the product type of the card presented.
+|===
+
+[cols="^.^1,^.^1,^.^1,^.^1,.^5", options="header"]
+|===
+| Name | Type | Default | Since | Description
+
+| `readCommandMaxDurationsUs`
+| `Map<StorageCardProductType, Long>`
+| `emptyMap()`
+| 2.0
+| Maximum duration, in microseconds, of the exchange of a read command, for each product type. The bound
+  applies to *each* read command prepared on the <<type_StorageCardTransactionManager,`StorageCardTransactionManager`>>,
+  taken individually. The bound declared for the product type of the card bound to the transaction manager
+  applies; a product type absent from the map is not bounded. Every declared duration is strictly positive.
+
+  The effective resolution of the measurement depends on the implementation, which limits the detection to the
+  terminals whose measurement chain is fine enough.
+
+  This bound is a countermeasure against *card emulation*: a generic RFID emulation device does not answer a
+  read command in the same time as the chip of a genuine storage card, so an abnormally long exchange reveals
+  that the answer does not come from the expected product. The bound does not apply to the card selection, nor
+  to the write and authentication commands.
+|===
+
 === API Interfaces
 
 [[type_StorageCard]]
@@ -586,40 +622,6 @@ include::uml/class-diagram.puml[Terminal Storage Card API class diagram]
 | Returns        | A <<type_StorageCardTransactionManager,`StorageCardTransactionManager`>>.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors         | None.
-|===
-
-[[type_StorageCardSecuritySettings]]
-==== Storage Card Security Settings
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
-|===
-| Name       | `StorageCardSecuritySettings`
-| Kind       | Data
-| Namespace  | `storagecard.transaction`
-| Since      | 2.0
-| Purpose    | Carries the security settings of a storage card transaction, built directly by the application. A single instance MAY be shared by every transaction of a terminal, whatever the product type of the card presented.
-|===
-
-[cols="^.^1,^.^1,^.^1,^.^1,.^5", options="header"]
-|===
-| Name | Type | Default | Since | Description
-
-| `readCommandMaxDurationsUs`
-| `Map<StorageCardProductType, Long>`
-| `emptyMap()`
-| 2.0
-| Maximum duration, in microseconds, of the exchange of a read command, for each product type. The bound
-  applies to *each* read command prepared on the <<type_StorageCardTransactionManager,`StorageCardTransactionManager`>>,
-  taken individually. The bound declared for the product type of the card bound to the transaction manager
-  applies; a product type absent from the map is not bounded. Every declared duration is strictly positive.
-
-  The effective resolution of the measurement depends on the implementation, which limits the detection to the
-  terminals whose measurement chain is fine enough.
-
-  This bound is a countermeasure against *card emulation*: a generic RFID emulation device does not answer a
-  read command in the same time as the chip of a genuine storage card, so an abnormally long exchange reveals
-  that the answer does not come from the expected product. The bound does not apply to the card selection, nor
-  to the write and authentication commands.
 |===
 
 [[type_StorageCardSelectionExtension]]
