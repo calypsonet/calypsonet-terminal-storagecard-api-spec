@@ -99,7 +99,7 @@ package "terminal.storagecard" as root {
             +getBlock(blockAddress: Int) → ByteArray?
             +getBlocks(fromBlockAddress: Int, toBlockAddress: Int) → ByteArray?
             .. **ST25 / SRT512** ..
-            +getSystemBlock() → ByteArray?
+            +<color:blue>getSt25SystemBlock() → ByteArray?
         }
         enum "StorageCardProductType" as StorageCardProductType <<green>> {
             +MIFARE_ULTRALIGHT

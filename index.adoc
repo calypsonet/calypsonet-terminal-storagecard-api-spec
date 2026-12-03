@@ -546,20 +546,22 @@ include::uml/class-diagram.puml[Terminal Storage Card API class diagram]
 | Errors         | None.
 |===
 
-[[op_StorageCard_getSystemBlock]]
-===== Get System Block
+[[op_StorageCard_getSt25SystemBlock]]
+===== Get ST25 System Block
 
 [cols="^.^1h,.^5", grid=rows, frame=all]
 |===
-| Signature      | `getSystemBlock() -> ByteArray?`
+| Signature      | `getSt25SystemBlock() -> ByteArray?`
 | Since          | 1.0
 | Description
-| Returns the system block when it has been read. The system block contains card-specific metadata and
-  configuration data. This feature is specific to ST25/SRT512 cards.
+| Returns the system block once it has been read through `prepareSt25ReadSystemBlock`. The system block
+  contains card-specific metadata and configuration data.
 
-  It becomes available once read through `prepareSt25ReadSystemBlock`.
-| Returns        | A non-empty `ByteArray` containing the system block data, or `null` if the system block has not been read yet.
-| Pre-conditions | *Capability* -- the current card type supports system block access.
+  This feature is specific to *ST25/SRT512* cards, which the name of the operation recalls. On any other card
+  type the system block has no equivalent, it can therefore never have been read, and this operation returns
+  `null`: the question has an answer whatever the card, and asking it is never a fault.
+| Returns        | A non-empty `ByteArray` containing the system block data, or `null` when the system block has not been read -- which is always the case on a card type other than ST25/SRT512.
+| Pre-conditions | None.
 | Errors         | None.
 |===
 
@@ -768,11 +770,11 @@ Being a `BasicCardSelectionExtension`, it is paired with a `BasicCardSelector` b
 | Prepares the reading of the system block of an ST25/SRT512 storage card. This operation is specific to the
   ST25 and SRT512 card types, which expose a system block at address 255 carrying card-specific metadata and
   configuration data. Once processed, the result is available in the <<type_StorageCard,`StorageCard`>> via
-  <<op_StorageCard_getSystemBlock,`getSystemBlock`>>.
+  <<op_StorageCard_getSt25SystemBlock,`getSt25SystemBlock`>>.
 | Returns        | The current instance (`Self`).
 | Pre-conditions | *Capability* -- the current card type is ST25/SRT512.
 | Errors         | None.
-| See also       | <<op_StorageCard_getSystemBlock,`StorageCard.getSystemBlock`>>
+| See also       | <<op_StorageCard_getSt25SystemBlock,`StorageCard.getSt25SystemBlock`>>
 |===
 
 [[type_StorageCardTransactionManager]]
@@ -935,7 +937,7 @@ automatic verification read, and the memory image is updated only if this verifi
 | Prepares the reading of the system block of an ST25/SRT512 storage card. This operation is specific to the
   ST25 and SRT512 card types, which expose a system block at address 255 carrying card-specific metadata and
   configuration data. Once processed, the result is available in the <<type_StorageCard,`StorageCard`>> via
-  <<op_StorageCard_getSystemBlock,`getSystemBlock`>>.
+  <<op_StorageCard_getSt25SystemBlock,`getSt25SystemBlock`>>.
 
   When the transaction manager has been created with
   <<type_StorageCardSecuritySettings,`StorageCardSecuritySettings`>> declaring a bound for the product type of
@@ -944,7 +946,7 @@ automatic verification read, and the memory image is updated only if this verifi
 | Returns        | The current instance (`Self`).
 | Pre-conditions | *Capability* -- the current card type is ST25/SRT512.
 | Errors         | None.
-| See also       | <<op_StorageCard_getSystemBlock,`StorageCard.getSystemBlock`>>
+| See also       | <<op_StorageCard_getSt25SystemBlock,`StorageCard.getSt25SystemBlock`>>
 |===
 
 [[op_StorageCardTransactionManager_prepareSt25WriteSystemBlock]]
