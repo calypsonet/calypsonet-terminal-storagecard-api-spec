@@ -96,8 +96,8 @@ package "terminal.storagecard" as root {
         interface "«<back:yellow>SmartCard</back>»\nStorageCard" as StorageCard {
             +getProductType() → StorageCardProductType
             +getUid() → ByteArray
-            +getBlock(blockAddress: Int) → ByteArray?
-            +getBlocks(fromBlockAddress: Int, toBlockAddress: Int) → ByteArray?
+            +block(blockAddress: Int) → ByteArray?
+            +blocks(fromBlockAddress: Int, toBlockAddress: Int) → ByteArray?
             .. **ST25 / SRT512** ..
             +<color:blue>getSt25SystemBlock() → ByteArray?
         }
