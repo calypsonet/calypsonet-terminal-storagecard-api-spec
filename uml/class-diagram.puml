@@ -94,12 +94,13 @@ package "terminal.storagecard" as root {
             +<color:blue>prepareMifareClassicAuthenticateWithKeyNumber(blockAddress: Int, mifareClassicKeyType: MifareClassicKeyType, keyNumber: Int) → Self
         }
         interface "«<back:yellow>SmartCard</back>»\nStorageCard" as StorageCard {
-            +getProductType() → StorageCardProductType
-            +getUid() → ByteArray
+            +<color:blue>val productType: StorageCardProductType
+            +<color:blue>val uid: ByteArray
+            .. **ST25 / SRT512** ..
+            +<color:blue>val st25SystemBlock: ByteArray?
+            __
             +block(blockAddress: Int) → ByteArray?
             +blocks(fromBlockAddress: Int, toBlockAddress: Int) → ByteArray?
-            .. **ST25 / SRT512** ..
-            +<color:blue>getSt25SystemBlock() → ByteArray?
         }
         enum "StorageCardProductType" as StorageCardProductType <<green>> {
             +MIFARE_ULTRALIGHT

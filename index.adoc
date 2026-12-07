@@ -271,6 +271,24 @@ The *Purpose* row states, in one or two sentences, the responsibility of the typ
 obtained. It is meant to be scanned, not read: any content that requires structure or depth -- rules, lists,
 notes, value tables or examples -- is placed as prose below the table.
 
+==== Property tables
+
+The properties of a type -- its members read without an argument -- are gathered in a single table, whose
+columns are:
+
+[cols="^.^1h,.^5", grid=rows, frame=all]
+|===
+| Name        | The property's normalized name.
+| Type        | The property's data type.
+| Default     | The value the property takes when the application leaves it unset. Present only for a *Data* type, whose properties are set by the application when it builds the instance.
+| Since       | The version of the API in which the property was introduced.
+| Description | A normative description of the value the property reads.
+|===
+
+A property has neither parameter nor pre-condition, and raises no error: reading it is always legitimate, and
+the absence of a value is carried by the type, a nullable property reading `null`. An accessor that cannot
+answer under those terms is an operation, and is described by an operation table.
+
 ==== Operation tables
 
 Each operation defined in this document is described by a table of the form:
@@ -291,7 +309,11 @@ Each operation defined in this document is described by a table of the form:
 
 Within a `===` section, types are presented in the alphabetical order of their names.
 
-Within a type, the order follows the form of the presentation:
+Within a type, the blocks follow one another in this order: the identity table, the prose that extends it, the
+properties, then the operations. The prose states what the type is and how an instance is obtained, which the
+reader needs before the list of members.
+
+The order within each block follows the form of the presentation:
 
 * *properties* are presented in a single table, in the order of the UML class diagram
   (<<sec_class_diagram>>), grouped by subject. A table is read as a whole, so the grouping is what informs the
@@ -513,7 +535,32 @@ include::uml/class-diagram.puml[Terminal Storage Card API class diagram]
 | Namespace  | `storagecard.card`
 | Extends    | `SmartCard` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.0
-| Purpose    | Represents a storage card and exposes operations to retrieve its memory image and metadata.
+| Purpose    | Represents a storage card and gives access to its metadata and to its memory image.
+|===
+
+[cols="^.^1,^.^1,^.^1,.^5", options="header"]
+|===
+| Name | Type | Since | Description
+
+| [[prop_StorageCard_productType]] `productType`
+| `StorageCardProductType`
+| 2.0
+| Product type of the storage card, as a <<type_StorageCardProductType,`StorageCardProductType`>>.
+
+| [[prop_StorageCard_uid]] `uid`
+| `ByteArray`
+| 2.0
+| Unique identifier (UID) of the storage card: a non-empty `ByteArray`.
+
+| [[prop_StorageCard_st25SystemBlock]] `st25SystemBlock`
+| `ByteArray?`
+| 2.0
+a| The system block, once it has been read through `prepareSt25ReadSystemBlock`: a non-empty `ByteArray`
+carrying card-specific metadata and configuration data, or `null` when the system block has not been read.
+
+This feature is specific to *ST25/SRT512* cards, which the name of the property recalls. On any other card type
+the system block has no equivalent, it can therefore never have been read, and this property reads `null`: the
+question has an answer whatever the card, and asking it is never a fault.
 |===
 
 [[op_StorageCard_block]]
@@ -554,51 +601,6 @@ include::uml/class-diagram.puml[Terminal Storage Card API class diagram]
 | Returns        | The non-empty data blocks in the specified range, or `null` if at least one of them has not been read.
 | Pre-conditions | *Argument* -- every parameter is non-`null`. +
   *Range* -- `fromBlockAddress` is not greater than `toBlockAddress`, neither is negative, and both stay within the memory image range.
-| Errors         | None.
-|===
-
-[[op_StorageCard_getProductType]]
-===== Get Product Type
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
-|===
-| Signature      | `getProductType() -> StorageCardProductType`
-| Since          | 1.0
-| Description    | Returns the product type of the storage card.
-| Returns        | A <<type_StorageCardProductType,`StorageCardProductType`>>.
-| Pre-conditions | None.
-| Errors         | None.
-|===
-
-[[op_StorageCard_getSt25SystemBlock]]
-===== Get ST25 System Block
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
-|===
-| Signature      | `getSt25SystemBlock() -> ByteArray?`
-| Since          | 1.0
-| Description
-| Returns the system block once it has been read through `prepareSt25ReadSystemBlock`. The system block
-  contains card-specific metadata and configuration data.
-
-  This feature is specific to *ST25/SRT512* cards, which the name of the operation recalls. On any other card
-  type the system block has no equivalent, it can therefore never have been read, and this operation returns
-  `null`: the question has an answer whatever the card, and asking it is never a fault.
-| Returns        | A non-empty `ByteArray` containing the system block data, or `null` when the system block has not been read -- which is always the case on a card type other than ST25/SRT512.
-| Pre-conditions | None.
-| Errors         | None.
-|===
-
-[[op_StorageCard_getUid]]
-===== Get UID
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
-|===
-| Signature      | `getUid() -> ByteArray`
-| Since          | 1.0
-| Description    | Returns the unique identifier (UID) of the storage card.
-| Returns        | A non-empty `ByteArray` containing the UID.
-| Pre-conditions | None.
 | Errors         | None.
 |===
 
@@ -794,11 +796,11 @@ Being a `BasicCardSelectionExtension`, it is paired with a `BasicCardSelector` b
 | Prepares the reading of the system block of an ST25/SRT512 storage card. This operation is specific to the
   ST25 and SRT512 card types, which expose a system block at address 255 carrying card-specific metadata and
   configuration data. Once processed, the result is available in the <<type_StorageCard,`StorageCard`>> via
-  <<op_StorageCard_getSt25SystemBlock,`getSt25SystemBlock`>>.
+  <<prop_StorageCard_st25SystemBlock,`st25SystemBlock`>>.
 | Returns        | The current instance (`Self`).
 | Pre-conditions | *Capability* -- the current card type is ST25/SRT512.
 | Errors         | None.
-| See also       | <<op_StorageCard_getSt25SystemBlock,`StorageCard.getSt25SystemBlock`>>
+| See also       | <<prop_StorageCard_st25SystemBlock,`StorageCard.st25SystemBlock`>>
 |===
 
 [[type_StorageCardTransactionManager]]
@@ -961,7 +963,7 @@ automatic verification read, and the memory image is updated only if this verifi
 | Prepares the reading of the system block of an ST25/SRT512 storage card. This operation is specific to the
   ST25 and SRT512 card types, which expose a system block at address 255 carrying card-specific metadata and
   configuration data. Once processed, the result is available in the <<type_StorageCard,`StorageCard`>> via
-  <<op_StorageCard_getSt25SystemBlock,`getSt25SystemBlock`>>.
+  <<prop_StorageCard_st25SystemBlock,`st25SystemBlock`>>.
 
   When the transaction manager has been created with
   <<type_StorageCardSecuritySettings,`StorageCardSecuritySettings`>> declaring a bound for the product type of
@@ -970,7 +972,7 @@ automatic verification read, and the memory image is updated only if this verifi
 | Returns        | The current instance (`Self`).
 | Pre-conditions | *Capability* -- the current card type is ST25/SRT512.
 | Errors         | None.
-| See also       | <<op_StorageCard_getSt25SystemBlock,`StorageCard.getSt25SystemBlock`>>
+| See also       | <<prop_StorageCard_st25SystemBlock,`StorageCard.st25SystemBlock`>>
 |===
 
 [[op_StorageCardTransactionManager_prepareSt25WriteSystemBlock]]
