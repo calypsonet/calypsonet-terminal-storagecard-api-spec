@@ -201,6 +201,9 @@ A software product conforms to this specification if and only if:
 . it raises errors exclusively of the types defined in <<sec_errors>> for the situations described,
 . it preserves the structural relationships described in <<sec_architecture>>.
 
+Every part of this document is normative except its annexes and the sections it explicitly marks as
+_informative_: those explain, illustrate or record a position, and carry no conformance requirement.
+
 Throughout this specification, the key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**,
 **MAY** and **OPTIONAL** are to be interpreted as described in <<ref_rfc2119,RFC 2119>> and <<ref_rfc8174,RFC 8174>> when, and only when,
 they appear in all capitals.
@@ -245,13 +248,21 @@ semantic intent rather than the syntactic form.
 | `String`    | Sequence of characters, UTF-8 encoded by default.                                   | `String`, `string`, `str`.
 | `Boolean`   | Two-state truth value.                                                              | `boolean`, `bool`.
 | `Int`       | Signed 32-bit integer.                                                              | `int`, `Int32`, `i32`.
+| `Long`      | Signed 64-bit integer.                                                              | `long`, `Int64`, `i64`.
 | `ByteArray` | Ordered sequence of octets.                                                         | `byte[]`, `[u8]`, `bytes`.
+| `Map<K,V>`  | Associative array binding keys of type `K` to values of type `V`.                   | `Map<K,V>`, `Dictionary<K,V>`, `HashMap<K,V>`.
 | `Any`       | Value of any type, root of the type hierarchy.                                      | `Object`, `Any`, `object`, `Box<dyn Any>`.
 | `T?`        | Nullable value: either a `T` value or `null`.                                       | `Integer` (boxed), `Optional<T>`, `T?`, `Option<T>`.
 | `null`      | Absence of value, the alternative held by a nullable type.                          | `null`, `nil`, `None`.
 | `Self`      | Own type of the receiver: a fluent operation returns the instance it was called on. | `Self`, `T` (recursive generic).
 | `Unit`      | Indicates that an operation returns no value.                                       | `void`, `Unit`, `()`.
 |===
+
+This table is exhaustive. A type position -- the *Type* column of a constants, property or common-property
+table, and the return type and each parameter type of a signature -- holds one of the names above, with its
+type arguments substituted where it is parameterized and the `?` suffix where the value is nullable, or the
+name of a type defined by this document, or the name of a type defined by another specification, designated
+as stated in *Type tables*. No other notation appears in a type position.
 
 ==== Value ownership
 
@@ -291,12 +302,23 @@ Each interface, class, enumeration and error defined in this document is describ
 | Name       | The type's normalized name.
 | Kind       | The category of the type (interface, class, enumeration, error, etc.).
 | Namespace  | The namespace in which the type is defined.
-| Extends    | The type extended by this type, when applicable.
-| Implements | The interface implemented by this type, when applicable.
+| Extends    | The type extended by this type, when applicable, designated as stated below.
+| Implements | The interface implemented by this type, when applicable, designated as stated below.
+| Errors     | The errors defined by this document that the operations the type inherits may raise, when applicable. The row states what the type adds to the rows of its supertypes; the union along the inheritance chain, together with the errors the inherited operations declare in the specification defining them, is exhaustive. The operations this document defines itself declare their own in their *Errors* row.
 | Since      | The version of the API in which the type was introduced.
 | Purpose    | A normative description of the type's responsibility.
 | See also   | Cross-references to related operations or types, each a hyperlink to the corresponding table. Present only when applicable.
 |===
+
+A type is identified, across the CNA Terminal APIs, by its namespace and its name taken together: the name
+alone is not unique, two specifications being free to define the same name in their own namespaces. The
+anchor of a type table is derived from the name alone, and is therefore unique within this document only.
+
+The *Extends* and *Implements* rows designate a type defined by this document by a cross-reference to its
+table, and a type defined by another specification by its namespace-qualified name, in code style, followed
+by the reference of that specification in parentheses. Everywhere else -- in a type position, and in prose --
+a type of another specification is named by its own name followed by that same reference, the two together
+identifying it without ambiguity, a name being unique within the specification that defines it.
 
 The *Purpose* row states, in one or two sentences, the responsibility of the type and the way an instance is
 obtained. It is meant to be scanned, not read: any content that requires structure or depth -- rules, lists,
@@ -588,7 +610,7 @@ include::uml/class-diagram.puml[Terminal Storage Card API class diagram]
 | Name       | `StorageCard`
 | Kind       | Interface
 | Namespace  | `storagecard.card`
-| Extends    | `SmartCard` (<<ref_cna_tr,CNA-TR-API>>)
+| Extends    | `reader.selection.spi.SmartCard` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.0
 | Purpose    | Represents a storage card and gives access to its metadata and to its memory image.
 |===
@@ -718,7 +740,7 @@ question has an answer whatever the card, and asking it is never a fault.
 | Name       | `StorageCardSelectionExtension`
 | Kind       | Interface
 | Namespace  | `storagecard.card`
-| Extends    | `BasicCardSelectionExtension` (<<ref_cna_tr,CNA-TR-API>>)
+| Extends    | `reader.selection.spi.BasicCardSelectionExtension` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.0
 | Purpose    | Allows the application to enrich the selection scenario with optional read and authentication commands executed during the selection phase. An instance is obtained via <<op_StorageCardApiFactory_createStorageCardSelectionExtension,`StorageCardApiFactory.createStorageCardSelectionExtension`>>.
 |===
@@ -866,13 +888,19 @@ Being a `BasicCardSelectionExtension`, it is paired with a `BasicCardSelector` b
 | Name       | `StorageCardTransactionManager`
 | Kind       | Interface
 | Namespace  | `storagecard.transaction`
-| Extends    | `CardTransactionManager` (<<ref_cna_tr,CNA-TR-API>>)
+| Extends    | `reader.transaction.spi.CardTransactionManager` (<<ref_cna_tr,CNA-TR-API>>)
+| Errors
+| <<type_StorageCardAuthenticationFailed,`StorageCardAuthenticationFailed`>>,
+  <<type_StorageCardCardCommunication,`StorageCardCardCommunication`>>,
+  <<type_StorageCardInvalidCardResponse,`StorageCardInvalidCardResponse`>>,
+  <<type_StorageCardReaderCommunication,`StorageCardReaderCommunication`>>
 | Since      | 1.0
 | Purpose    | Manages APDU exchanges with a storage card. It allows the application to prepare read and write operations, batch them into a single transaction, and control the underlying communication channel. An instance is obtained via <<op_StorageCardApiFactory_createStorageCardTransactionManager,`StorageCardApiFactory.createStorageCardTransactionManager`>>.
 |===
 
 The inherited `processCommands()` operation sends every APDU corresponding to a prepared command, in the order in
-which it was prepared, and interrupts the process at the first failed command.
+which it was prepared, and interrupts the process at the first failed command. It is the operation that raises
+the errors listed in the *Errors* row above; the `prepare...` operations defined below raise none.
 
 For read commands, it updates the
 <<type_StorageCard,`StorageCard`>> memory image with the data retrieved from the card;
@@ -1189,15 +1217,39 @@ keys, allowing fine-grained access control.
 [[sec_errors]]
 === Errors
 
-Every error defined below carries two properties: `message` (`String`), which describes the condition, and
-`cause` (`Any?`), the underlying error that triggered it, `null` when there is none. They are not
-restated for each error.
+The properties below are carried by the errors this section defines. They are not restated for each error,
+and the *Since* of such a property is the *Since* of the error that carries it.
 
-The storage-card errors -- <<type_StorageCardReaderCommunication,`StorageCardReaderCommunication`>>,
-<<type_StorageCardCardCommunication,`StorageCardCardCommunication`>>, <<type_StorageCardInvalidCardResponse,`StorageCardInvalidCardResponse`>>
-and <<type_StorageCardAuthenticationFailed,`StorageCardAuthenticationFailed`>> -- additionally carry `blockAddress` (`Int?`),
-the block address involved in the error, and `commandId` (`Int?`), the application-supplied identifier of
-the failing command. Both are `null` when the information is not available.
+[cols="^.^1,^.^1,.^2,.^4", options="header"]
+|===
+| Name | Type | Carried by | Description
+
+| `message`
+| `String`
+| Every error.
+| Describes the condition that raised the error.
+
+| `cause`
+| `Any?`
+| Every error.
+| The underlying error that triggered this one; `null` when there is none.
+
+| `blockAddress`
+| `Int?`
+| <<type_StorageCardAuthenticationFailed,`StorageCardAuthenticationFailed`>>,
+  <<type_StorageCardCardCommunication,`StorageCardCardCommunication`>>,
+  <<type_StorageCardInvalidCardResponse,`StorageCardInvalidCardResponse`>>,
+  <<type_StorageCardReaderCommunication,`StorageCardReaderCommunication`>>.
+| The block address involved in the error; `null` when the information is not available.
+
+| `commandId`
+| `Int?`
+| <<type_StorageCardAuthenticationFailed,`StorageCardAuthenticationFailed`>>,
+  <<type_StorageCardCardCommunication,`StorageCardCardCommunication`>>,
+  <<type_StorageCardInvalidCardResponse,`StorageCardInvalidCardResponse`>>,
+  <<type_StorageCardReaderCommunication,`StorageCardReaderCommunication`>>.
+| The application-supplied identifier of the failing command; `null` when the information is not available.
+|===
 
 <<type_StorageCardInvalidCardResponse,`StorageCardInvalidCardResponse`>> is also raised when the duration of a read command
 exchange exceeds the bound declared for the product type of the card in
@@ -1223,7 +1275,7 @@ exchange exceeds the bound declared for the product type of the card in
 | Name       | `StorageCardCardCommunication`
 | Kind       | Error
 | Namespace  | `storagecard`
-| Extends    | `CardCommunication` (<<ref_cna_tr,CNA-TR-API>>)
+| Extends    | `reader.CardCommunication` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.0
 | Purpose    | Indicates an input/output error during the dialog with the storage card -- e.g. transmission failures, card removal during processing, or a failed automatic verification read after a write operation on cards lacking reliable write acknowledgment.
 |===
@@ -1236,7 +1288,7 @@ exchange exceeds the bound declared for the product type of the card in
 | Name       | `StorageCardInvalidCardResponse`
 | Kind       | Error
 | Namespace  | `storagecard`
-| Extends    | `InvalidCardResponse` (<<ref_cna_tr,CNA-TR-API>>)
+| Extends    | `reader.InvalidCardResponse` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.0
 | Purpose    | Indicates that a command returned an unexpected or invalid status while interacting with the storage card.
 |===
@@ -1249,7 +1301,7 @@ exchange exceeds the bound declared for the product type of the card in
 | Name       | `StorageCardReaderCommunication`
 | Kind       | Error
 | Namespace  | `storagecard`
-| Extends    | `ReaderCommunication` (<<ref_cna_tr,CNA-TR-API>>)
+| Extends    | `reader.ReaderCommunication` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.0
 | Purpose    | Indicates a low-level reader communication failure (lost connection, hardware malfunction, driver issue) preventing the command from being transmitted to the storage card.
 |===
