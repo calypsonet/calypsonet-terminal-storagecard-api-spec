@@ -1263,6 +1263,7 @@ exchange exceeds the bound declared for the product type of the card in
 | Name       | `StorageCardAuthenticationFailed`
 | Kind       | Error
 | Namespace  | `storagecard`
+| Extends    | `reader.TerminalApi` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.1
 | Purpose    | Indicates that an authentication attempt on a storage card has failed (typically due to incorrect key data or key type).
 |===
